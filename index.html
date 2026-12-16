@@ -1,66 +1,118 @@
 <!doctype html>
 <html lang="bn"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1e3a"><meta name="description" content="Babu88 style demo PWA - no real money gambling">
-<title>BABU88 Demo | Cricket Exchange Style PWA</title>
+<meta name="theme-color" content="#081a36"><meta name="description" content="BABU88 style demo PWA — demo coins only, no real money gambling, no payment">
+<title>BABU88 Demo | Cricket Exchange • Live Casino • Slots</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="stylesheet" href="styles.css">
 </head><body>
+<div class="utility"><span>🇧🇩 Bangladesh</span><span class="demoPill">DEMO COIN ONLY • NO REAL MONEY</span><span>18+</span></div>
 <header class="top">
- <div class="brand"><span class="logo">BABU<b>88</b></span><small>DEMO PWA</small></div>
- <div class="balance" title="Demo coins">🪙 <span id="coins">10,000</span></div>
- <button class="btn yellow" id="loginBtn">Login</button>
- <button class="btn blue" id="joinBtn">Join Now</button>
+ <button class="iconBtn" id="menuBtn" aria-label="Menu">☰</button>
+ <div class="brand"><span class="logo">BABU<b>88</b></span><small>CRICKET • CASINO • SLOTS</small></div>
+ <div class="balance" title="Demo coins"><span class="coin">●</span><span id="coins">10,000</span><button id="plusCoin" aria-label="Refill demo coins">+</button></div>
+ <button class="btn ghost" id="loginBtn">Login</button>
+ <button class="btn yellow" id="joinBtn">Join Now</button>
 </header>
 <nav class="menu" aria-label="Main">
- <a href="#home">🏠 Home</a><a href="#games">🎰 Slot</a><a href="#games">🃏 Live Casino</a><a href="#crash">🚀 Crash</a><a href="#games">🏏 Cricket</a><a href="#promo">🎁 Promotion</a><a href="#promo">👑 VIP</a><a href="#promo">🤝 Referral</a><a href="#promo">🏆 Rewards</a>
+ <a class="on" href="#home">🏠 Home</a><a href="#live">🏏 Cricket</a><a href="#games">🎰 Slot Games</a><a href="#games">🃏 Live Casino</a><a href="#crash">🚀 Crash</a><a href="#games">🎲 Table Games</a><a href="#games">🐠 Fishing</a><a href="#promo">🎁 Promotion</a><a href="#promo">🎟️ Betting Pass</a><a href="#promo">🤝 Referral</a><a href="#promo">👑 VIP</a><a href="#promo">🏆 Rewards</a><a href="#promo">🎫 Lottery</a>
 </nav>
+<div class="ticker" aria-label="Demo winners"><span class="tickerLabel">🔔 DEMO WINNERS</span><div class="tickerTrack" id="ticker"></div></div>
+
 <main id="home">
- <section class="hero">
-  <div><p class="tag">Bangladesh • Demo Only • 18+</p><h1>Create your account now and join the No.1 platform</h1>
-  <p>Cricket exchange, live casino, slots & crash — Babu88 style design. এটা demo, real টাকা / gambling payment নেই।</p>
-  <div class="heroBtns"><button class="btn yellow big" onclick="openModal()">Join Now</button><button class="btn outline big" id="installBtn" hidden>📲 Install App</button></div></div>
-  <div class="heroCard"><div class="ball">🏏</div><strong>Refer friends</strong><span>Free ৳500 demo bonus</span><button class="btn blue" id="copyRef">Copy Referral</button></div>
+ <!-- Hero carousel -->
+ <section class="hero" id="hero">
+  <div class="slides" id="slides">
+   <article class="slide s1"><div><p class="tag">🏏 CRICKET EXCHANGE • DEMO</p><h1>Create your account now and join the No.1 platform</h1><p>Live cricket, casino, slots &amp; crash — সব demo coin দিয়ে। Real টাকা, deposit বা gambling payment নেই।</p><div class="heroBtns"><button class="btn yellow big" onclick="openModal()">Join Now</button><button class="btn outline big" id="installBtn" hidden>📲 Install App</button></div></div><div class="heroArt">🏏<span>VS</span>🏆</div></article>
+   <article class="slide s2"><div><p class="tag">🎁 100% WELCOME BONUS • DEMO</p><h1>Free 10,000 demo coins on signup</h1><p>Bonus শুধু demo balance-এ। Cash-out নেই, risk-ও নেই।</p><div class="heroBtns"><button class="btn yellow big" onclick="openModal()">Claim Demo Bonus</button></div></div><div class="heroArt">🎁<span>100%</span>🪙</div></article>
+   <article class="slide s3"><div><p class="tag">🤝 REFER &amp; EARN • DEMO</p><h1>Refer friends, get free 500 demo coins</h1><p>বন্ধুকে invite করো, দুজনেই demo coin পাও।</p><div class="heroBtns"><button class="btn yellow big" id="copyRef">Copy Referral Link</button></div></div><div class="heroArt">🤝<span>500 COINS</span>👑</div></article>
+  </div>
+  <div class="dots" id="dots"></div>
  </section>
 
- <section class="cats" id="cats"></section>
+ <!-- Category tiles -->
+ <section class="tiles" aria-label="Categories">
+  <a href="#live"><i>🏏</i><span>Cricket</span></a><a href="#games"><i>🎰</i><span>Slots</span></a><a href="#games"><i>🃏</i><span>Live Casino</span></a><a href="#crash"><i>🚀</i><span>Crash</span></a><a href="#games"><i>🎲</i><span>Table</span></a><a href="#games"><i>🐠</i><span>Fishing</span></a><a href="#games"><i>⚽</i><span>Sports</span></a><a href="#promo"><i>🎫</i><span>Lottery</span></a>
+ </section>
+
+ <!-- Live cricket -->
+ <section id="live" class="section">
+  <div class="secHead"><h2><span class="liveDot"></span> Live Cricket <small>Demo odds</small></h2><a class="more" href="#games">View All ›</a></div>
+  <div class="matches" id="matches"></div>
+ </section>
+
+ <section class="cats" id="cats" aria-label="Game categories"></section>
 
  <section id="games" class="section">
-  <div class="secHead"><h2>🔥 Hot Games</h2><input id="search" type="search" placeholder="Game search করো..." aria-label="Search games"></div>
+  <div class="secHead"><h2>🔥 Hot Games</h2><label class="searchBox">🔍<input id="search" type="search" placeholder="Game search করো..." aria-label="Search games"></label></div>
   <div class="grid" id="grid"></div><p id="empty" hidden>কোনো game পাওয়া যায়নি।</p>
  </section>
 
- <section id="crash" class="section crash">
-  <h2>🚀 Crash Demo</h2><p>Demo coin দিয়ে খেলো, cash-out নেই।</p>
-  <div class="crashBox"><div id="multi">1.00x</div><div class="bar"><i id="barFill"></i></div>
-  <label>Bet coins <input id="bet" type="number" value="100" min="10" step="10"></label>
-  <div><button class="btn yellow" id="startCrash">Start</button><button class="btn blue" id="cashCrash" disabled>Cash Out Demo</button></div>
-  <p id="crashMsg" role="status"></p></div>
+ <!-- Providers -->
+ <section class="section"><div class="secHead"><h2>🏢 Game Providers</h2></div>
+  <div class="providers"><span>PRAGMATIC<br>PLAY</span><span>PG SOFT</span><span>JILI</span><span>EVOLUTION</span><span>SPRIBE</span><span>HABANERO</span><span>SEXY<br>GAMING</span><span>PLAY'N GO</span></div>
+  <p class="note">Provider নাম design demo-র জন্য — real game provider connect করা নেই।</p>
  </section>
 
- <section class="section"><h2>🎰 Slot & Dice Demo</h2><div class="crashBox">
-    <div id="slotDemo" style="font-size:54px;letter-spacing:12px">🍒 🍋 ⭐</div>
-    <button class="btn yellow" id="spinBtn">Spin (50 coin)</button> <button class="btn blue" id="diceBtn">Dice Roll (50 coin)</button>
-    <p id="slotMsg" role="status"></p></div></section>
-    <section id="promo" class="section">
-  <h2>🎁 Promotions</h2><div class="promoGrid">
-   <article><h3>100% Welcome Bonus</h3><p>Demo balance-এ bonus দেখানো হয়, real deposit নেই।</p></article>
-   <article><h3>VIP Rewards</h3><p>Level, points আর daily demo reward.</p></article>
-   <article><h3>Betting Pass</h3><p>Task complete করে demo coin জেতো।</p></article>
+ <section id="crash" class="section">
+  <div class="secHead"><h2>🚀 Crash Demo</h2><span class="chip">Demo coin • No cash-out</span></div>
+  <div class="crashBox">
+   <div class="crashStage"><div class="rocket" id="rocket">🚀</div><div id="multi">1.00x</div><div class="bar"><i id="barFill"></i></div></div>
+   <div class="crashControls">
+    <label>Bet coins<input id="bet" type="number" value="100" min="10" step="10"></label>
+    <div class="quick"><button data-bet="50">50</button><button data-bet="100">100</button><button data-bet="500">500</button><button data-bet="1000">1K</button></div>
+    <div class="row"><button class="btn yellow big grow" id="startCrash">▶ Start</button><button class="btn blue big grow" id="cashCrash" disabled>Cash Out Demo</button></div>
+    <p id="crashMsg" role="status"></p>
+   </div>
   </div>
-  <div class="pay"><span>bKash</span><span>Nagad</span><span>Rocket</span><span>Upay</span><small>Payment demo only — connected নয়</small></div>
  </section>
-<section class="section"><button class="btn outline" id="refillBtn">🪙 Demo coin refill (10,000)</button></section></main>
-<footer>BABU88 Demo PWA • Design demo only, no real-money gambling, no payment.<br>Copyright © 2026 Demo</footer>
-<nav class="bottom"><a href="#home">🏠<span>Home</span></a><a href="#games">🎰<span>Games</span></a><a href="#crash">🚀<span>Crash</span></a><a href="#promo">🎁<span>Promo</span></a><button id="profileBtn">👤<span>Profile</span></button></nav>
+
+ <section class="section"><div class="secHead"><h2>🎰 Slot &amp; Dice Demo</h2><span class="chip">50 coin / spin</span></div>
+  <div class="crashBox slotBox">
+   <div id="slotDemo">🍒 🍋 ⭐</div>
+   <div class="row center"><button class="btn yellow big" id="spinBtn">🎰 Spin (50)</button><button class="btn blue big" id="diceBtn">🎲 Dice Roll (50)</button></div>
+   <p id="slotMsg" role="status"></p>
+  </div>
+ </section>
+
+ <section id="promo" class="section">
+  <div class="secHead"><h2>🎁 Promotions &amp; Rewards</h2><a class="more" href="#promo">All Offers ›</a></div>
+  <div class="promoGrid">
+   <article class="p1"><span class="badge">HOT</span><h3>100% Welcome Bonus</h3><p>Demo balance-এ bonus, real deposit নেই।</p><button class="btn yellow" onclick="openModal()">Claim Demo</button></article>
+   <article class="p2"><span class="badge">VIP</span><h3>VIP Rewards</h3><p>Level, points আর daily demo reward।</p><button class="btn yellow" id="vipBtn">View VIP</button></article>
+   <article class="p3"><span class="badge">NEW</span><h3>Betting Pass</h3><p>Task complete করে demo coin জেতো।</p><button class="btn yellow" id="passBtn">Open Pass</button></article>
+   <article class="p4"><span class="badge">FREE</span><h3>Daily 4D Lottery</h3><p>প্রতিদিন demo draw — <b id="lottoTimer">--:--:--</b></p><button class="btn yellow" id="lottoBtn">Join Demo Draw</button></article>
+  </div>
+  <div class="pay"><span>Demo Wallet</span><span>Demo Coins</span><span>No Deposit</span><span>No Cash-out</span><small>⚠ Real payment connected নয় — শুধু design demo</small></div>
+ </section>
+
+ <section class="section refill"><div><h3>🪙 Demo coin শেষ?</h3><p>এক tap-এ আবার 10,000 demo coin নাও।</p></div><button class="btn yellow big" id="refillBtn">Refill 10,000</button></section>
+</main>
+
+<footer>
+ <div class="footGrid">
+  <div><span class="logo">BABU<b>88</b></span><p>Bangladesh's demo cricket &amp; casino style PWA. Design demo only — no real-money gambling, no deposit, no payment, no cash-out.</p></div>
+  <div><h4>Games</h4><a href="#live">Cricket</a><a href="#games">Slots</a><a href="#games">Live Casino</a><a href="#crash">Crash</a></div>
+  <div><h4>Promo</h4><a href="#promo">Welcome Bonus</a><a href="#promo">VIP</a><a href="#promo">Referral</a><a href="#promo">Lottery</a></div>
+  <div><h4>Support</h4><a href="#home">24/7 Demo Chat</a><a href="#home">FAQ</a><a href="#home">Responsible Play</a><a href="#home">18+ Only</a></div>
+ </div>
+ <p class="copy">Copyright © 2026 BABU88 Demo PWA • Demo coins have no cash value.</p>
+</footer>
+
+<nav class="bottom">
+ <a class="on" href="#home">🏠<span>Home</span></a><a href="#games">🎰<span>Games</span></a>
+ <a class="centerBtn" href="#promo">🎁<span>Promo</span></a><a href="#crash">🚀<span>Crash</span></a>
+ <button id="profileBtn">👤<span>Profile</span></button>
+</nav>
 
 <dialog id="auth"><form method="dialog" id="authForm">
- <button type="button" class="x" id="closeAuth" aria-label="Close">✕</button><h2 id="authTitle">Join Now</h2>
+ <button type="button" class="x" id="closeAuth" aria-label="Close">✕</button>
+ <div class="authLogo"><span class="logo">BABU<b>88</b></span></div><h2 id="authTitle">Join Now</h2>
  <label>Name<input id="name" required autocomplete="name" placeholder="তোমার নাম"></label>
  <label>Mobile<input id="mobile" required inputmode="tel" pattern="[0-9+ -]{10,15}" placeholder="01XXXXXXXXX"></label>
- <label>Password<input type="password" required minlength="6" autocomplete="new-password" placeholder="••••••"></label>
- <p class="note">Demo account শুধু এই phone-এ save হবে। Server/payment নেই।</p>
- <button class="btn yellow big" id="authSubmit">Create Demo Account</button>
+ <label>Password<input type="password" required minlength="6" autocomplete="new-password" placeholder="dummy password দাও (আসলটা নয়)"></label>
+ <p class="note">Demo account শুধু এই phone-এ save হবে। Server, payment বা real টাকা নেই। 18+</p>
+ <button class="btn yellow big full" id="authSubmit">Create Demo Account</button>
 </form></dialog>
 <div id="toast" role="status"></div>
 <script src="app.js" defer></script>
