@@ -29,3 +29,7 @@ dialog label{display:block;margin:12px 0}dialog input{width:100%;margin-top:5px;
 #toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(20px);background:#f7b500;color:#111;font-weight:800;padding:11px 18px;border-radius:24px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:92vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%)}
 @media(max-width:640px){.hero{grid-template-columns:1fr;padding:20px}.balance{display:none}.logo{font-size:23px}.top .btn{padding:8px 10px}}
+
+.section{scroll-margin-top:80px}.secHead{flex-wrap:wrap}.secHead input{min-width:0;flex:1}
+.bottom{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+@media(max-width:640px){.balance{display:block;font-size:12px;padding:6px 8px}}

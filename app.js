@@ -6,7 +6,7 @@ const games=[
 ["Table Games","Casino","🎲","linear-gradient(135deg,#283593,#7b1fa2)"],["Fishing King","Slot","🐠","linear-gradient(135deg,#00695c,#26a69a)"],
 ["Sportsbook","Cricket","⚽","linear-gradient(135deg,#1565c0,#42a5f5)"],["Lottery 4D","Lottery","🎟️","linear-gradient(135deg,#c2185b,#ff9800)"],
 ["Fast Games","Crash","⚡","linear-gradient(135deg,#4527a0,#00acc1)"],["VIP Roulette","Casino","🎡","linear-gradient(135deg,#b71c1c,#f7b500)"]];
-let cat="All",coins=+(localStorage.getItem("demoCoins")||10000);
+let cat="All",coins=parseFloat(localStorage.getItem("demoCoins"));if(!isFinite(coins)||coins<0)coins=10000;
 const fmt=n=>Math.round(n).toLocaleString("en-US");
 function saveCoins(){$("#coins").textContent=fmt(coins);localStorage.setItem("demoCoins",coins)}
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
@@ -43,3 +43,7 @@ coins+=win;saveCoins();$("#slotMsg").textContent=win?("✅ "+win+" demo coin জ
 $("#diceBtn").onclick=()=>{if(coins<50)return toast("Coin কম");coins-=50;const d=1+Math.floor(Math.random()*6);
 $("#slotDemo").textContent=["","⚀","⚁","⚂","⚃","⚄","⚅"][d];const win=d===6?300:d>=4?100:0;coins+=win;saveCoins();
 $("#slotMsg").textContent="Dice "+d+(win?(" • ✅ "+win+" demo coin"):" • demo coin গেল")};
+
+$("#closeAuth").onclick=()=>$("#auth").close();
+$("#refillBtn").onclick=()=>{coins=10000;saveCoins();toast("Demo coin refill হয়েছে: 10,000")};
+if(coins<10){coins=10000;saveCoins()}
