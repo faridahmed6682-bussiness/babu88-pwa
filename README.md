@@ -18,3 +18,10 @@ API fail হলে built-in demo games auto fallback করে।
 Features: hot games, categories, search, demo crash/slot/dice, demo account (local only), installable/offline PWA.
 
 Deploy: Render Static Site (`render.yaml`) — https://babu88-pwa.onrender.com
+
+## Firebase Admin (main admin: faridahmed6682@gmail.com)
+Quota granted — বাকি setup Firebase Console থেকে:
+1. New project `babu88-pwa` বানাও, Web app যোগ করে config object `firebase-config.js`-এ বসাও
+2. Authentication → Google sign-in enable; Authorized domains-এ `babu88-pwa.onrender.com` যোগ করো
+3. Firestore Database বানিয়ে `firestore.rules` publish করো (শুধু verified main admin read/write)
+Config বসালেই admin panel Google login ছাড়া খুলবে না, provider config Firestore-এ sync হবে।

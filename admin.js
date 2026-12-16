@@ -29,10 +29,10 @@ const list=await test(cfg);if(!list)return;
 msg("🎮 Demo launch test হচ্ছে...",true);
 try{await P.launchDemo(cfg,list[0])}
 catch(e){return msg("❌ Games এসেছে কিন্তু demo launch fail: "+e.message+" — Launch path ঠিক করো",false)}
-P.saveConfig(cfg);status(cfg);msg("✅ Save হয়েছে! Site খুললেই API game গুলো আসবে, click করলে demo launch হবে।",true);toast("✅ Provider API active")};
-$("#disableBtn").onclick=()=>{const c=P.loadConfig();c.enabled=false;P.saveConfig(c);status(c);
+P.saveConfig(cfg);status(cfg);if(window.BabuFirebase)BabuFirebase.saveProviderConfig(cfg).then(ok=>{if(ok)toast("☁️ Firebase-এ sync হয়েছে")}).catch(()=>toast("⚠ Local save হয়েছে, Firebase sync হয়নি"));msg("✅ Save হয়েছে! Site খুললেই API game গুলো আসবে, click করলে demo launch হবে।",true);toast("✅ Provider API active")};
+$("#disableBtn").onclick=()=>{const c=P.loadConfig();c.enabled=false;P.saveConfig(c);status(c);if(window.BabuFirebase)BabuFirebase.saveProviderConfig(c).catch(()=>{});
 msg("Built-in demo চালু হলো। API config save আছে, আবার Activate করলেই চলবে।",true)};
-$("#clearBtn").onclick=()=>{if(!confirm("API config পুরো মুছে ফেলবে?"))return;P.clearConfig();fillForm(P.defaults);
+$("#clearBtn").onclick=async()=>{if(!confirm("API config পুরো মুছে ফেলবে?"))return;if(window.BabuFirebase)await BabuFirebase.deleteProviderConfig().catch(()=>{});P.clearConfig();fillForm(P.defaults);
 $("#preview").innerHTML="";msg("Config মুছে গেছে। Built-in demo চলবে।",true)};
 $("#showKey").onclick=()=>{const i=$("#fKey");i.type=i.type==="password"?"text":"password"};
 $("#preset").onchange=e=>{const v=e.target.value;
@@ -57,14 +57,39 @@ if(!/^[0-9]{4,8}$/.test(pin))return toast("PIN 4-8 সংখ্যার হত�
 localStorage.setItem(PIN_KEY,await hashPin(pin));$("#newPin").value="";toast("🔒 Admin PIN set হয়েছে")};
 $("#removePinBtn").onclick=()=>{localStorage.removeItem(PIN_KEY);toast("Admin PIN সরানো হয়েছে")};
 $("#unlockBtn").onclick=async()=>{const pin=$("#unlockPin").value.trim();
-if(await hashPin(pin)===localStorage.getItem(PIN_KEY)){$("#lockCard").hidden=true;$("#panel").hidden=false;
+const fb=window.BabuFirebase&&BabuFirebase.state;if(fb&&fb.configured&&!fb.isAdmin)return toast("⛔ আগে admin Google login করো");if(await hashPin(pin)===localStorage.getItem(PIN_KEY)){$("#lockCard").hidden=true;$("#panel").hidden=false;fillForm(P.loadConfig());
 sessionStorage.setItem("babu88AdminUnlocked","1");toast("🔓 Panel খুলেছে")}
 else toast("❌ PIN ভুল")};
-$("#resetPinBtn").onclick=()=>{if(!confirm("PIN + API config reset হবে। ঠিক আছে?"))return;
+$("#resetPinBtn").onclick=async()=>{if(!confirm("PIN + API config reset হবে। ঠিক আছে?"))return;if(window.BabuFirebase)await BabuFirebase.deleteProviderConfig().catch(()=>{});
 localStorage.removeItem(PIN_KEY);P.clearConfig();location.reload()};
-if(localStorage.getItem(PIN_KEY)&&sessionStorage.getItem("babu88AdminUnlocked")!=="1"){
-$("#lockCard").hidden=false;$("#panel").hidden=true;}
-fillForm(P.loadConfig());
+const _fc=window.BABU88_FIREBASE_CONFIG;const FB_CONFIGURED=!!(_fc&&_fc.apiKey&&_fc.projectId&&_fc.authDomain);if(_fc&&!FB_CONFIGURED){$("#panel").hidden=true;$("#lockCard").hidden=true;document.addEventListener("DOMContentLoaded",()=>{});setTimeout(()=>{$("#firebaseStatus").textContent="⛔ Firebase config অসম্পূর্ণ — নিরাপত্তার জন্য panel বন্ধ।"},0)}
+if(!FB_CONFIGURED){
+ if(localStorage.getItem(PIN_KEY)&&sessionStorage.getItem("babu88AdminUnlocked")!=="1"){
+  $("#lockCard").hidden=false;$("#panel").hidden=true;}
+ else{$("#panel").hidden=false;fillForm(P.loadConfig());}
+}
 
 $("#unlockPin").addEventListener("keydown",e=>{if(e.key==="Enter")$("#unlockBtn").click()});
 $("#newPin").addEventListener("keydown",e=>{if(e.key==="Enter")$("#setPinBtn").click()});
+
+/* Firebase admin gate */
+(function(){
+ const st=$("#firebaseStatus"),inB=$("#googleSignInBtn"),outB=$("#googleSignOutBtn"),loadB=$("#cloudLoadBtn");
+ function render(s){
+  if(!s.configured){if(!localStorage.getItem(PIN_KEY)||sessionStorage.getItem("babu88AdminUnlocked")==="1"){$("#panel").hidden=false;fillForm(P.loadConfig())}st.textContent="⚠ Firebase connected নয় — firebase-config.js-এ console থেকে web config বসালে Google admin login চালু হবে। এখন local mode।";return}
+  if(!s.user){fillForm(P.defaults);sessionStorage.removeItem("babu88AdminUnlocked");st.textContent="🔒 Firebase connected। শুধু main admin Google login করলেই panel খুলবে।";inB.hidden=false;outB.hidden=true;loadB.hidden=true;$("#panel").hidden=true;$("#lockCard").hidden=true;return}
+  outB.hidden=false;inB.hidden=true;
+  if(s.isAdmin){st.textContent="✅ Admin login: "+s.user.email+" — provider config Firebase-এ sync হবে।";loadB.hidden=!!(localStorage.getItem(PIN_KEY)&&sessionStorage.getItem("babu88AdminUnlocked")!=="1");
+   if(localStorage.getItem(PIN_KEY)&&sessionStorage.getItem("babu88AdminUnlocked")!=="1"){$("#lockCard").hidden=false;$("#panel").hidden=true}
+   else{$("#lockCard").hidden=true;$("#panel").hidden=false;fillForm(P.loadConfig())}}
+  else{st.textContent="⛔ এই account admin নয়: "+s.user.email+" — panel বন্ধ থাকবে।";loadB.hidden=true;$("#panel").hidden=true;$("#lockCard").hidden=true;fillForm(P.defaults);sessionStorage.removeItem("babu88AdminUnlocked")}
+ }
+ window.onBabuFirebaseAuth=render;
+ inB.onclick=()=>BabuFirebase.signIn().catch(e=>toast("❌ Login হয়নি: "+e.message));
+ outB.onclick=()=>BabuFirebase.signOut();
+ loadB.onclick=async()=>{try{const c=await BabuFirebase.loadProviderConfig();
+  if(c){const cfg=Object.assign({},P.defaults,c);if(cfg.baseUrl&&!P.isSafeUrl(cfg.baseUrl))throw new Error("Cloud config-এর Base URL https নয়");P.saveConfig(cfg);fillForm(cfg);toast("☁️ Cloud config এসেছে")}
+  else toast("Cloud-এ কোনো config নেই — Save & Activate করলেই উঠবে")}
+  catch(e){toast("❌ Cloud load হয়নি: "+e.message)}};
+ BabuFirebase.init().then(render).catch(e=>{$("#panel").hidden=true;$("#lockCard").hidden=true;fillForm(P.defaults);st.textContent="❌ Firebase error: "+e.message+" — নিরাপত্তার জন্য panel বন্ধ। Network check করে reload করো।"});
+})();

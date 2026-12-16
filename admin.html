@@ -10,6 +10,16 @@
 <span class="statusPill" id="statusPill">● Built-in demo</span></header>
 
 <main class="adminWrap">
+ <section class="adminCard" id="firebaseCard">
+  <h2>🔥 Firebase Admin</h2>
+  <p class="note" id="firebaseStatus">Firebase check হচ্ছে...</p>
+  <div class="row wrap">
+   <button class="btn yellow grow" id="googleSignInBtn" hidden>Google দিয়ে Admin Login</button>
+   <button class="btn ghost grow" id="googleSignOutBtn" hidden>Logout</button>
+   <button class="btn blue grow" id="cloudLoadBtn" hidden>☁️ Cloud থেকে Config নাও</button>
+  </div>
+ </section>
+
  <section class="adminCard" id="lockCard" hidden>
   <h2>🔒 Admin PIN</h2><p class="note">এই device-এ PIN set করা আছে। PIN দিলে panel খুলবে। (Local lock only — server security নয়)</p>
   <label>Admin PIN<input id="unlockPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN"></label>
@@ -17,7 +27,7 @@
   <button class="btn ghost full" id="resetPinBtn">PIN ভুলে গেছি — config reset করো</button>
  </section>
 
- <div id="panel">
+ <div id="panel" hidden>
  <section class="adminCard">
   <h2>🎮 Game Provider API বসাও</h2>
   <ol class="steps">
@@ -77,5 +87,5 @@
  </div>
 </main>
 <div id="toast" role="status"></div>
-<script src="provider.js"></script><script src="admin.js"></script>
+<script src="provider.js"></script><script src="firebase-config.js"></script><script src="firebase-admin.js"></script><script src="admin.js"></script>
 </body></html>
