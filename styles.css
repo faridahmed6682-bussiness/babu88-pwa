@@ -90,7 +90,22 @@ dialog label{display:block;margin:13px 0;font-weight:700}dialog input{width:100%
  .logo{font-size:23px}.brand small{display:none}.balance{font-size:12px;padding-left:8px}.top .btn{padding:8px 10px}.utility .demoPill{font-size:10px}
  .grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}.thumb{height:96px;font-size:48px}
 }
-@media(max-width:420px){.top{gap:5px;padding-inline:9px}.ghost{display:none}.balance{margin-left:auto}.brand{margin-right:0}}
+@media(max-width:420px){.top{gap:5px;padding-inline:9px}.top .btn{padding:8px 10px;font-size:13px}.brand small{display:none}.balance{margin-left:auto}.brand{margin-right:0}}
 
 @media(prefers-reduced-motion:reduce){.tickerTrack{animation:none}.slides{transition:none}html{scroll-behavior:auto}}
 .searchBox:focus-within{border-color:var(--gold)}
+
+/* admin + api game modal */
+#gameModal{border:0;padding:0;background:transparent;width:min(960px,96vw)}
+#gameModal::backdrop{background:rgba(0,0,0,.75)}
+.gameModalBox{background:#0d2447;color:#fff;border:1px solid #1d3f73;border-radius:16px;padding:14px}
+.gameModalHead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.gameModalHead .x{margin-left:auto}
+#gameFrame{width:100%;height:min(70vh,640px);border:0;border-radius:12px;background:#000}
+#gameLoading{color:#ffd34d;font-weight:700}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+.menu.open{position:fixed;left:0;top:0;padding-top:70px;bottom:0;z-index:60;width:min(78vw,300px);flex-direction:column;align-items:stretch;overflow:auto;padding:70px 14px 20px;box-shadow:8px 0 30px #000a}
+.menu.open a{padding:13px 16px;border-radius:12px}
+#providerChip{text-decoration:none;cursor:pointer}
+#infoBody{line-height:1.7}

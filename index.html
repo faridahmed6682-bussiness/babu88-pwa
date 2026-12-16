@@ -14,8 +14,8 @@
  <button class="btn ghost" id="loginBtn">Login</button>
  <button class="btn yellow" id="joinBtn">Join Now</button>
 </header>
-<nav class="menu" aria-label="Main">
- <a class="on" href="#home">🏠 Home</a><a href="#live">🏏 Cricket</a><a href="#games">🎰 Slot Games</a><a href="#games">🃏 Live Casino</a><a href="#crash">🚀 Crash</a><a href="#games">🎲 Table Games</a><a href="#games">🐠 Fishing</a><a href="#promo">🎁 Promotion</a><a href="#promo">🎟️ Betting Pass</a><a href="#promo">🤝 Referral</a><a href="#promo">👑 VIP</a><a href="#promo">🏆 Rewards</a><a href="#promo">🎫 Lottery</a>
+<nav class="menu" id="mainMenu" aria-label="Main">
+ <a class="on" href="#home">🏠 Home</a><a href="#live">🏏 Cricket</a><a href="#games" data-cat-link="Slot">🎰 Slot Games</a><a href="#games" data-cat-link="Casino">🃏 Live Casino</a><a href="#crash">🚀 Crash</a><a href="#games" data-cat-link="Casino">🎲 Table Games</a><a href="#games" data-cat-link="Slot">🐠 Fishing</a><a href="#promo">🎁 Promotion</a><a href="#promo">🎟️ Betting Pass</a><a href="#promo">🤝 Referral</a><a href="#promo">👑 VIP</a><a href="#promo">🏆 Rewards</a><a href="#promo">🎫 Lottery</a>
 </nav>
 <div class="ticker" aria-label="Demo winners"><span class="tickerLabel">🔔 DEMO WINNERS</span><div class="tickerTrack" id="ticker"></div></div>
 
@@ -23,7 +23,7 @@
  <!-- Hero carousel -->
  <section class="hero" id="hero">
   <div class="slides" id="slides">
-   <article class="slide s1"><div><p class="tag">🏏 CRICKET EXCHANGE • DEMO</p><h1>Create your account now and join the No.1 platform</h1><p>Live cricket, casino, slots &amp; crash — সব demo coin দিয়ে। Real টাকা, deposit বা gambling payment নেই।</p><div class="heroBtns"><button class="btn yellow big" onclick="openModal()">Join Now</button><button class="btn outline big" id="installBtn" hidden>📲 Install App</button></div></div><div class="heroArt">🏏<span>VS</span>🏆</div></article>
+   <article class="slide s1"><div><p class="tag">🏏 CRICKET EXCHANGE • DEMO</p><h1>Create your account now and join the No.1 platform</h1><p>Live cricket, casino, slots &amp; crash — সব demo coin দিয়ে। Real টাকা, deposit বা gambling payment নেই।</p><div class="heroBtns"><button class="btn yellow big" onclick="openModal()">Join Now</button><button class="btn outline big" id="installBtn">📲 Install App</button></div></div><div class="heroArt">🏏<span>VS</span>🏆</div></article>
    <article class="slide s2"><div><p class="tag">🎁 100% WELCOME BONUS • DEMO</p><h1>Free 10,000 demo coins on signup</h1><p>Bonus শুধু demo balance-এ। Cash-out নেই, risk-ও নেই।</p><div class="heroBtns"><button class="btn yellow big" onclick="openModal()">Claim Demo Bonus</button></div></div><div class="heroArt">🎁<span>100%</span>🪙</div></article>
    <article class="slide s3"><div><p class="tag">🤝 REFER &amp; EARN • DEMO</p><h1>Refer friends, get free 500 demo coins</h1><p>বন্ধুকে invite করো, দুজনেই demo coin পাও।</p><div class="heroBtns"><button class="btn yellow big" id="copyRef">Copy Referral Link</button></div></div><div class="heroArt">🤝<span>500 COINS</span>👑</div></article>
   </div>
@@ -32,7 +32,7 @@
 
  <!-- Category tiles -->
  <section class="tiles" aria-label="Categories">
-  <a href="#live"><i>🏏</i><span>Cricket</span></a><a href="#games"><i>🎰</i><span>Slots</span></a><a href="#games"><i>🃏</i><span>Live Casino</span></a><a href="#crash"><i>🚀</i><span>Crash</span></a><a href="#games"><i>🎲</i><span>Table</span></a><a href="#games"><i>🐠</i><span>Fishing</span></a><a href="#games"><i>⚽</i><span>Sports</span></a><a href="#promo"><i>🎫</i><span>Lottery</span></a>
+  <a href="#live"><i>🏏</i><span>Cricket</span></a><a href="#games" data-cat-link="Slot"><i>🎰</i><span>Slots</span></a><a href="#games" data-cat-link="Casino"><i>🃏</i><span>Live Casino</span></a><a href="#crash"><i>🚀</i><span>Crash</span></a><a href="#games" data-cat-link="Casino"><i>🎲</i><span>Table</span></a><a href="#games" data-cat-link="Slot"><i>🐠</i><span>Fishing</span></a><a href="#games" data-cat-link="Cricket"><i>⚽</i><span>Sports</span></a><a href="#promo"><i>🎫</i><span>Lottery</span></a>
  </section>
 
  <!-- Live cricket -->
@@ -44,7 +44,7 @@
  <section class="cats" id="cats" aria-label="Game categories"></section>
 
  <section id="games" class="section">
-  <div class="secHead"><h2>🔥 Hot Games</h2><label class="searchBox">🔍<input id="search" type="search" placeholder="Game search করো..." aria-label="Search games"></label></div>
+  <div class="secHead"><h2>🔥 Hot Games</h2><a class="chip" id="providerChip" href="admin.html" title="Admin Panel-এ API বসাও">Built-in demo ⚙️</a><label class="searchBox">🔍<input id="search" type="search" placeholder="Game search করো..." aria-label="Search games"></label></div>
   <div class="grid" id="grid"></div><p id="empty" hidden>কোনো game পাওয়া যায়নি।</p>
  </section>
 
@@ -67,7 +67,7 @@
   </div>
  </section>
 
- <section class="section"><div class="secHead"><h2>🎰 Slot &amp; Dice Demo</h2><span class="chip">50 coin / spin</span></div>
+ <section class="section" id="slotSection"><div class="secHead"><h2>🎰 Slot &amp; Dice Demo</h2><span class="chip">50 coin / spin</span></div>
   <div class="crashBox slotBox">
    <div id="slotDemo">🍒 🍋 ⭐</div>
    <div class="row center"><button class="btn yellow big" id="spinBtn">🎰 Spin (50)</button><button class="btn blue big" id="diceBtn">🎲 Dice Roll (50)</button></div>
@@ -94,7 +94,7 @@
   <div><span class="logo">BABU<b>88</b></span><p>Bangladesh's demo cricket &amp; casino style PWA. Design demo only — no real-money gambling, no deposit, no payment, no cash-out.</p></div>
   <div><h4>Games</h4><a href="#live">Cricket</a><a href="#games">Slots</a><a href="#games">Live Casino</a><a href="#crash">Crash</a></div>
   <div><h4>Promo</h4><a href="#promo">Welcome Bonus</a><a href="#promo">VIP</a><a href="#promo">Referral</a><a href="#promo">Lottery</a></div>
-  <div><h4>Support</h4><a href="#home">24/7 Demo Chat</a><a href="#home">FAQ</a><a href="#home">Responsible Play</a><a href="#home">18+ Only</a></div>
+  <div><h4>Support</h4><a href="#home" data-info="💬 Demo support: Admin Panel থেকে provider API বসালে game চলবে। Real টাকা/payment নেই।">24/7 Demo Chat</a><a href="#home" data-info="❓ FAQ: সব demo coin, deposit/cash-out নেই। API বসাতে footer → Admin Panel।">FAQ</a><a href="#home" data-info="🛡️ Responsible Play: 18+ only, demo coin-এর cash value নেই।">Responsible Play</a><a href="#home" data-info="🔞 এই demo শুধু 18+ দের জন্য।">18+ Only</a><a href="admin.html">⚙️ Admin Panel</a></div>
  </div>
  <p class="copy">Copyright © 2026 BABU88 Demo PWA • Demo coins have no cash value.</p>
 </footer>
@@ -114,6 +114,16 @@
  <p class="note">Demo account শুধু এই phone-এ save হবে। Server, payment বা real টাকা নেই। 18+</p>
  <button class="btn yellow big full" id="authSubmit">Create Demo Account</button>
 </form></dialog>
+<dialog id="gameModal"><div class="gameModalBox">
+ <div class="gameModalHead"><b id="gameTitle">Demo Game</b><span class="chip">DEMO</span>
+ <button type="button" class="x" id="closeGame" aria-label="Close game">✕</button></div>
+ <p id="gameLoading" role="status">🎮 Demo game load হচ্ছে...</p>
+ <iframe id="gameFrame" title="Demo game" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" allowfullscreen referrerpolicy="no-referrer"></iframe>
+</div></dialog>
+<dialog id="infoModal"><button type="button" class="x" id="closeInfo" aria-label="Close">✕</button>
+<h2 id="infoTitle">Info</h2><p id="infoBody"></p>
+<button class="btn yellow big full" id="infoOk">ঠিক আছে</button>
+<button class="btn ghost full" id="logoutBtn" hidden>Logout (Demo)</button></dialog>
 <div id="toast" role="status"></div>
-<script src="app.js" defer></script>
+<script src="provider.js"></script><script src="app.js" defer></script>
 </body></html>

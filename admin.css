@@ -1,0 +1,22 @@
+.backLink{color:#ffd34d;text-decoration:none;font-weight:700}
+.statusPill{margin-left:auto;background:#0a7a42;color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.statusPill.off{background:#5a6b84}
+.adminWrap{max-width:860px;margin:0 auto;padding:16px 14px 90px;display:grid;gap:16px}
+.adminCard{background:#0d2447;border:1px solid #1d3f73;border-radius:16px;padding:18px;color:#eaf2ff}
+.adminCard h2{margin:0 0 10px}
+.adminCard label{display:grid;gap:6px;font-weight:600;margin:10px 0}
+.adminCard input,.adminCard select{background:#07162e;color:#fff;border:1px solid #2a4d86;border-radius:10px;padding:12px;font-size:16px;width:100%;box-sizing:border-box}
+.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:640px){.formGrid{grid-template-columns:1fr}}
+.steps{margin:8px 0;padding-left:22px;line-height:1.7}
+.warn{background:#3a2a05;border:1px solid #f7b500;border-radius:12px;padding:12px;line-height:1.6}
+.keyRow{display:flex;gap:8px}.keyRow input{flex:1}
+.row.wrap{flex-wrap:wrap;gap:10px;margin-top:12px}.grow{flex:1}
+.fileBtn{text-align:center;cursor:pointer;align-items:center;justify-content:center;display:flex}
+#adminMsg{min-height:24px;font-weight:700;line-height:1.6}
+#adminMsg.ok{color:#4ade80}#adminMsg.err{color:#f87171}
+#preview{display:grid;gap:8px;margin-top:10px}
+.pvRow{display:flex;gap:10px;align-items:center;background:#07162e;border:1px solid #1d3f73;border-radius:12px;padding:10px}
+.pvRow img{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#123}
+.pvRow small{color:#9db8dd}
+code{background:#07162e;padding:1px 6px;border-radius:6px}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="bn"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081a36"><meta name="robots" content="noindex,nofollow">
+<title>BABU88 Admin Panel — Game Provider API</title>
+<link rel="icon" href="icons/icon-192.png"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="admin.css">
+</head><body>
+<div class="utility"><span>⚙️ ADMIN PANEL</span><span class="demoPill">DEMO ONLY • NO REAL MONEY</span><a class="backLink" href="index.html">← Site</a></div>
+<header class="top"><div class="brand"><span class="logo">BABU<b>88</b></span><small>ADMIN • PROVIDER API</small></div>
+<span class="statusPill" id="statusPill">● Built-in demo</span></header>
+
+<main class="adminWrap">
+ <section class="adminCard" id="lockCard" hidden>
+  <h2>🔒 Admin PIN</h2><p class="note">এই device-এ PIN set করা আছে। PIN দিলে panel খুলবে। (Local lock only — server security নয়)</p>
+  <label>Admin PIN<input id="unlockPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN"></label>
+  <button class="btn yellow big full" id="unlockBtn">Unlock Panel</button>
+  <button class="btn ghost full" id="resetPinBtn">PIN ভুলে গেছি — config reset করো</button>
+ </section>
+
+ <div id="panel">
+ <section class="adminCard">
+  <h2>🎮 Game Provider API বসাও</h2>
+  <ol class="steps">
+   <li>Provider থেকে <b>Base URL + API Login/Key</b> নাও (demo access)</li>
+   <li>নিচে বসিয়ে <b>Test Connection</b> চাপো — game list এলে ঠিক আছে</li>
+   <li><b>Save &amp; Activate</b> চাপলেই site-এ ওই game গুলো আসবে, click করলে demo launch হবে</li>
+  </ol>
+  <p class="warn">⚠ Browser-এ বসানো key যে কেউ দেখতে পারে। শুধু <b>demo/public key</b> বসাও। Secret key হলে নিজের backend server লাগবে — এই static PWA-তে secret রাখা নিরাপদ নয়। Real-money mode এখানে নেই।</p>
+  <label>Preset
+   <select id="preset">
+    <option value="custom">Custom REST API</option>
+    <option value="aggregator">Aggregator style (path মিলিয়ে নাও)</option>
+    <option value="builtin">Built-in demo (API ছাড়া)</option>
+   </select></label>
+  <div class="formGrid">
+   <label>Provider নাম<input id="fName" placeholder="যেমন: My Provider"></label>
+   <label>API Base URL *<input id="fBase" inputmode="url" placeholder="https://api.provider.com"></label>
+   <label>API Login (যদি থাকে)<input id="fLogin" autocomplete="off" placeholder="api_login"></label>
+   <label>API Key (demo/public)<span class="keyRow"><input id="fKey" type="password" autocomplete="off" placeholder="demo key"><button type="button" class="btn ghost" id="showKey">👁</button></span></label>
+   <label>Auth পদ্ধতি
+    <select id="fAuth"><option value="bearer">Authorization: Bearer key</option><option value="x-api-key">X-Api-Key header</option><option value="query">URL-এ ?api_key=</option><option value="none">কোনো auth নয়</option></select></label>
+   <label>Games list path<input id="fGames" placeholder="/games"></label>
+   <label>Demo launch path<input id="fLaunch" placeholder="/games/{gameId}/demo"></label>
+   <label>Launch method<select id="fMethod"><option>GET</option><option>POST</option></select></label>
+   <label>Currency<input id="fCurrency" placeholder="BDT"></label>
+   <label>Language<input id="fLang" placeholder="bn"></label>
+  </div>
+  <p class="note">Path-এ <code>{gameId}</code>, <code>{currency}</code>, <code>{language}</code> লিখলে auto বসে যাবে। API response-এ game list (<code>games/data/items</code>) আর launch-এ <code>url/launch_url/demo_url</code> থাকলেই চলবে।</p>
+  <div class="row wrap">
+   <button class="btn blue big grow" id="testBtn">🔌 Test Connection</button>
+   <button class="btn yellow big grow" id="saveBtn">💾 Save &amp; Activate</button>
+  </div>
+  <div class="row wrap">
+   <button class="btn ghost grow" id="disableBtn">Built-in demo ব্যবহার করো</button>
+   <button class="btn ghost grow" id="clearBtn">Config মুছে ফেলো</button>
+  </div>
+  <p id="adminMsg" role="status"></p>
+  <div id="preview"></div>
+ </section>
+
+ <section class="adminCard">
+  <h2>🛡️ Admin PIN (optional)</h2>
+  <p class="note">PIN set করলে এই device-এ panel খুলতে PIN লাগবে। PIN hash হয়ে save হয়, আসল PIN save হয় না।</p>
+  <div class="row wrap"><input id="newPin" type="password" inputmode="numeric" placeholder="নতুন PIN (4-8 সংখ্যা)" class="grow">
+  <button class="btn yellow" id="setPinBtn">PIN Set করো</button>
+  <button class="btn ghost" id="removePinBtn">PIN সরাও</button></div>
+ </section>
+
+ <section class="adminCard">
+  <h2>📦 Config Export / Import</h2>
+  <p class="note">অন্য device-এ একই setup নিতে export করো। Export file-এ key থাকবে — কারো সাথে share করো না।</p>
+  <div class="row wrap">
+   <button class="btn blue grow" id="exportBtn">⬇ Export JSON</button>
+   <label class="btn ghost grow fileBtn">⬆ Import JSON<input id="importFile" type="file" accept="application/json" hidden></label>
+  </div>
+ </section>
+ </div>
+</main>
+<div id="toast" role="status"></div>
+<script src="provider.js"></script><script src="admin.js"></script>
+</body></html>
