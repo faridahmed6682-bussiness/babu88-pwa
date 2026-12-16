@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: babu88-pwa
+    runtime: static
+    buildCommand: echo static
+    staticPublishPath: .

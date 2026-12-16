@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="bn"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1e3a"><meta name="description" content="Babu88 style demo PWA - no real money gambling">
+<title>BABU88 Demo | Cricket Exchange Style PWA</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="stylesheet" href="styles.css">
+</head><body>
+<header class="top">
+ <div class="brand"><span class="logo">BABU<b>88</b></span><small>DEMO PWA</small></div>
+ <div class="balance" title="Demo coins">🪙 <span id="coins">10,000</span></div>
+ <button class="btn yellow" id="loginBtn">Login</button>
+ <button class="btn blue" id="joinBtn">Join Now</button>
+</header>
+<nav class="menu" aria-label="Main">
+ <a href="#home">🏠 Home</a><a href="#games">🎰 Slot</a><a href="#games">🃏 Live Casino</a><a href="#crash">🚀 Crash</a><a href="#games">🏏 Cricket</a><a href="#promo">🎁 Promotion</a><a href="#promo">👑 VIP</a><a href="#promo">🤝 Referral</a><a href="#promo">🏆 Rewards</a>
+</nav>
+<main id="home">
+ <section class="hero">
+  <div><p class="tag">Bangladesh • Demo Only • 18+</p><h1>Create your account now and join the No.1 platform</h1>
+  <p>Cricket exchange, live casino, slots & crash — Babu88 style design. এটা demo, real টাকা / gambling payment নেই।</p>
+  <div class="heroBtns"><button class="btn yellow big" onclick="openModal()">Join Now</button><button class="btn outline big" id="installBtn" hidden>📲 Install App</button></div></div>
+  <div class="heroCard"><div class="ball">🏏</div><strong>Refer friends</strong><span>Free ৳500 demo bonus</span><button class="btn blue" id="copyRef">Copy Referral</button></div>
+ </section>
+
+ <section class="cats" id="cats"></section>
+
+ <section id="games" class="section">
+  <div class="secHead"><h2>🔥 Hot Games</h2><input id="search" type="search" placeholder="Game search করো..." aria-label="Search games"></div>
+  <div class="grid" id="grid"></div><p id="empty" hidden>কোনো game পাওয়া যায়নি।</p>
+ </section>
+
+ <section id="crash" class="section crash">
+  <h2>🚀 Crash Demo</h2><p>Demo coin দিয়ে খেলো, cash-out নেই।</p>
+  <div class="crashBox"><div id="multi">1.00x</div><div class="bar"><i id="barFill"></i></div>
+  <label>Bet coins <input id="bet" type="number" value="100" min="10" step="10"></label>
+  <div><button class="btn yellow" id="startCrash">Start</button><button class="btn blue" id="cashCrash" disabled>Cash Out Demo</button></div>
+  <p id="crashMsg" role="status"></p></div>
+ </section>
+
+ <section id="promo" class="section">
+  <h2>🎁 Promotions</h2><div class="promoGrid">
+   <article><h3>100% Welcome Bonus</h3><p>Demo balance-এ bonus দেখানো হয়, real deposit নেই।</p></article>
+   <article><h3>VIP Rewards</h3><p>Level, points আর daily demo reward.</p></article>
+   <article><h3>Betting Pass</h3><p>Task complete করে demo coin জেতো।</p></article>
+  </div>
+  <div class="pay"><span>bKash</span><span>Nagad</span><span>Rocket</span><span>Upay</span><small>Payment demo only — connected নয়</small></div>
+ </section>
+</main>
+<footer>BABU88 Demo PWA • Design demo only, no real-money gambling, no payment.<br>Copyright © 2026 Demo</footer>
+<nav class="bottom"><a href="#home">🏠<span>Home</span></a><a href="#games">🎰<span>Games</span></a><a href="#crash">🚀<span>Crash</span></a><a href="#promo">🎁<span>Promo</span></a><button id="profileBtn">👤<span>Profile</span></button></nav>
+
+<dialog id="auth"><form method="dialog" id="authForm">
+ <button class="x" value="cancel" aria-label="Close">✕</button><h2 id="authTitle">Join Now</h2>
+ <label>Name<input id="name" required autocomplete="name" placeholder="তোমার নাম"></label>
+ <label>Mobile<input id="mobile" required inputmode="tel" pattern="[0-9+ -]{10,15}" placeholder="01XXXXXXXXX"></label>
+ <label>Password<input type="password" required minlength="6" autocomplete="new-password" placeholder="••••••"></label>
+ <p class="note">Demo account শুধু এই phone-এ save হবে। Server/payment নেই।</p>
+ <button class="btn yellow big" id="authSubmit">Create Demo Account</button>
+</form></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js" defer></script>
+</body></html>
