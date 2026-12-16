@@ -35,3 +35,11 @@ let deferred;addEventListener("beforeinstallprompt",e=>{e.preventDefault();defer
 $("#installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("#installBtn").hidden=true}};
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 saveCoins();render();
+
+const symbols=["🍒","🍋","⭐","💎","7️⃣","🔔"];
+$("#spinBtn").onclick=()=>{if(coins<50)return toast("Coin কম");coins-=50;const s=[0,0,0].map(()=>symbols[Math.floor(Math.random()*symbols.length)]);
+$("#slotDemo").textContent=s.join(" ");let win=0;if(s[0]===s[1]&&s[1]===s[2])win=1000;else if(s[0]===s[1]||s[1]===s[2]||s[0]===s[2])win=120;
+coins+=win;saveCoins();$("#slotMsg").textContent=win?("✅ "+win+" demo coin জিতলে!"):"আবার try করো (demo)"};
+$("#diceBtn").onclick=()=>{if(coins<50)return toast("Coin কম");coins-=50;const d=1+Math.floor(Math.random()*6);
+$("#slotDemo").textContent=["","⚀","⚁","⚂","⚃","⚄","⚅"][d];const win=d===6?300:d>=4?100:0;coins+=win;saveCoins();
+$("#slotMsg").textContent="Dice "+d+(win?(" • ✅ "+win+" demo coin"):" • demo coin গেল")};
